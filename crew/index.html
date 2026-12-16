@@ -25,7 +25,7 @@
 
   <main class="panel" id="invite">
     <img src="pair.jpg" alt="Ace and a crewmate in flying caps" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;display:block;margin-bottom:16px">
-    <h1>Your crewmate invited you to Hangar Hobbs</h1>
+    <h1 id="title">Your crewmate invited you to Hangar Hobbs</h1>
     <div class="stack" id="actions">
       <a class="btn btn-primary" id="open" href="pilotgame://crew/">Open Hangar Hobbs</a>
       <p class="small muted" style="margin: 0;">It opens the app. Then tap Add.</p>
@@ -35,7 +35,7 @@
       <a class="btn btn-plain" href="https://apps.apple.com/app/id6809631860">Get the app</a>
     </div>
     <div id="nocode" hidden>
-      <p>This link does not work. Ask your crewmate to send it again.</p>
+      <p>Ask your crewmate to send it again.</p>
       <a class="btn btn-plain" href="https://apps.apple.com/app/id6809631860">Get the app</a>
     </div>
   </main>
@@ -54,6 +54,7 @@
   var raw = params.get("c") || params.get("code") || location.hash.replace(/^#/, "") || "";
   var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!/^[A-HJKMNP-Z2-9]{6}$/.test(code)) {
+    document.getElementById("title").textContent = "This link does not work.";
     document.getElementById("actions").hidden = true;
     document.getElementById("getapp").hidden = true;
     document.getElementById("nocode").hidden = false;
