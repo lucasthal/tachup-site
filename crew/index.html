@@ -3,40 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An invite to Hangar Hobbs</title>
+<title>Be my crewmate in Hangar Hobbs</title>
 <meta name="description" content="Your crewmate invited you to Hangar Hobbs, a daily study game for the FAA written tests.">
-<meta property="og:title" content="Your crewmate invited you to Hangar Hobbs">
-<meta property="og:description" content="Open the link on your iPhone to add them as a crewmate.">
+<meta property="og:title" content="Be my crewmate in Hangar Hobbs">
+<meta property="og:description" content="Your crewmate invited you to Hangar Hobbs. Open the link on your iPhone to add them.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://lucasthal.github.io/tachup-site/crew/pair.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="../panel.css">
+<style>[hidden] { display: none !important; }</style>
 </head>
 <body>
 <div class="wrap">
   <a class="brand" href="../"><span class="lamp" aria-hidden="true"></span>Hangar Hobbs</a>
 
   <main class="panel" id="invite">
+    <img src="pair.jpg" alt="Ace and a crewmate in flying caps" width="1200" height="630" style="width:100%;height:auto;border-radius:12px;display:block;margin-bottom:16px">
     <h1>Your crewmate invited you to Hangar Hobbs</h1>
-    <p class="muted" id="lead">This is their crewmate code. Add it in the app and you become crewmates. Crewmates can see how each other's week is going. Nobody changes seats without a tap.</p>
-
-    <div class="readout" id="code" aria-live="polite" aria-label="Crewmate code">&nbsp;</div>
-
     <div class="stack" id="actions">
-      <div class="row two">
-        <button class="btn btn-plain" id="copy" type="button">Copy the code</button>
-        <a class="btn btn-primary" id="open" href="pilotgame://crew/">Open in Hangar Hobbs</a>
-      </div>
-      <p class="small muted" style="margin: 0;">If the button does nothing, try <a id="open2" href="hangarhobbs://crew/">this link instead</a>, or open the app, tap Add a crewmate on the Crew tab and type the code.</p>
-      <a class="btn btn-plain" id="store" href="https://apps.apple.com/app/id6809631860">Get Hangar Hobbs on the App Store</a>
-      <p class="small muted" style="margin: 0;">Hangar Hobbs is in testing on iPhone. If the App Store says it is not available yet, ask your crewmate for a TestFlight invite.</p>
+      <a class="btn btn-primary" id="open" href="pilotgame://crew/">Open Hangar Hobbs</a>
+      <p class="small muted" style="margin: 0;">It opens the app. Then tap Add.</p>
     </div>
-
+    <div class="stack" id="getapp">
+      <p style="margin: 0;">New here? Get the app, then tap this link again.</p>
+      <a class="btn btn-plain" href="https://apps.apple.com/app/id6809631860">Get the app</a>
+    </div>
     <div id="nocode" hidden>
-      <p>This link has no code in it. Ask your crewmate to send it again, or ask them to read you the six characters, then tap Add a crewmate on the Crew tab and type them.</p>
-      <a class="btn btn-plain" href="https://apps.apple.com/app/id6809631860">Get Hangar Hobbs on the App Store</a>
+      <p>This link does not work. Ask your crewmate to send it again.</p>
+      <a class="btn btn-plain" href="https://apps.apple.com/app/id6809631860">Get the app</a>
     </div>
   </main>
 
@@ -53,36 +53,13 @@
   var params = new URLSearchParams(location.search);
   var raw = params.get("c") || params.get("code") || location.hash.replace(/^#/, "") || "";
   var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
-  var valid = /^[A-HJKMNP-Z2-9]{6}$/.test(code);
-  if (!valid) {
-    document.getElementById("code").hidden = true;
+  if (!/^[A-HJKMNP-Z2-9]{6}$/.test(code)) {
     document.getElementById("actions").hidden = true;
-    document.getElementById("lead").hidden = true;
+    document.getElementById("getapp").hidden = true;
     document.getElementById("nocode").hidden = false;
     return;
   }
-  var shown = code.slice(0, 3) + " " + code.slice(3);
-  var el = document.getElementById("code");
-  el.textContent = shown;
-  el.setAttribute("aria-label", "Crewmate code " + code.split("").join(" "));
-  document.title = "An invite to Hangar Hobbs: " + shown;
   document.getElementById("open").href = "pilotgame://crew/" + code;
-  document.getElementById("open2").href = "hangarhobbs://crew/" + code;
-
-  var btn = document.getElementById("copy");
-  function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy the code"; }, 2000); }
-  function fallback() {
-    var t = document.createElement("textarea");
-    t.value = code; t.setAttribute("readonly", ""); t.style.position = "absolute"; t.style.left = "-9999px";
-    document.body.appendChild(t); t.select();
-    try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = "Select the code to copy it"; }
-    document.body.removeChild(t);
-  }
-  btn.addEventListener("click", function () {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(code).then(done, fallback);
-    } else { fallback(); }
-  });
 })();
 </script>
 </body>
