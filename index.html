@@ -74,7 +74,9 @@
   .demo-side { color: #fff; font-weight: 700; line-height: 1.5; }
   .demo-side ol { padding-left: 20px; margin: 0; }
   .phone.demo { border-radius: 34px; box-shadow: 0 30px 60px rgba(0,30,80,0.35), 0 0 0 6px rgba(255,255,255,0.25); }
+  button { width: 100%; border: 0; color: inherit; font: inherit; text-align: left; }
   .demo .opt { cursor: pointer; user-select: none; }
+  .demo #sheet:focus { outline: none; }
   .demo .btn { cursor: pointer; }
   .prep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .prep .glass { padding: 18px; }
@@ -86,14 +88,14 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header class="hero">
     <div>
       <h1>Hangar Hobbs</h1>
       <p class="lead">Ten minutes a day. The FAA knowledge, for keeps. A study game for student pilots, built from the documents the examiner uses.</p>
       <div class="cta"><a class="btn gel-orange" href="#demo" style="text-decoration: none;">Try a question</a><a class="btn gel-glass" href="#prep" style="text-decoration: none;">How it preps you</a></div>
     </div>
-    <div class="hero-ace"><span class="aura"><svg width="190" height="190" viewBox="0 0 200 200" fill="none">
+    <div class="hero-ace"><span class="aura"><svg role="img" aria-label="Ace, a dog in a leather flying helmet, goggles and an orange scarf" width="190" height="190" viewBox="0 0 200 200" fill="none">
   <defs>
     <linearGradient id="furG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7B379"></stop><stop offset="1" stop-color="#C98B4A"></stop></linearGradient>
     <linearGradient id="capG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A2B"></stop><stop offset="1" stop-color="#5A3216"></stop></linearGradient>
@@ -689,8 +691,8 @@
   
   <div class="fg" style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 10px;" id="opts"></div>
   <div style="flex: 1;"></div>
-  <div class="fg" id="sheet" hidden></div>
-  <div class="fg" style="padding: 0 16px 30px;" id="checkWrap"><div class="btn" id="check" style="background: rgba(255,255,255,0.45); color: rgba(20,33,58,0.4);">Check</div></div>
+  <div class="fg" id="sheet" tabindex="-1" hidden></div>
+  <div class="fg" style="padding: 0 16px 30px;" id="checkWrap"><button type="button" class="btn" id="check" style="background: rgba(255,255,255,0.45); color: rgba(20,33,58,0.4);">Check</button></div>
 </div>
       <div class="demo-side">
         <p>What you're seeing:</p>
@@ -721,7 +723,7 @@
       <p style="margin: 8px 0 0;"><a href="support/">Support</a> &middot; <a href="privacy/">Privacy</a> &middot; <a href="terms/">Terms</a></p>
     </div>
   </footer>
-</div>
+</main>
 <script>
 (function () {
   var C = { sky: "#1E6FD9", teal: "#19C2AE", tealDeep: "#0D8C7D", red: "#F0475C", redDeep: "#B12A3C", orange: "#FF7A2F", orangeDeep: "#D45C18", ink: "#14213A" };
@@ -735,12 +737,13 @@
       if (!checked && i === picked) { bg = "rgba(255,255,255,0.92)"; shadow = "0 10px 26px rgba(30,111,217,0.35), 0 0 0 2px " + C.sky; border = C.sky; kbg = "linear-gradient(180deg, #6EC6FF, " + C.sky + ")"; kfg = "#fff"; }
       if (checked && i === correct) { bg = "rgba(214,247,241,0.95)"; shadow = "0 10px 26px rgba(25,194,174,0.4), 0 0 0 2px " + C.tealDeep; border = C.tealDeep; kbg = "linear-gradient(180deg, #4ADFCB, " + C.tealDeep + ")"; kfg = "#fff"; }
       if (checked && i === picked && picked !== correct) { bg = "rgba(255,224,229,0.95)"; shadow = "0 10px 26px rgba(240,71,92,0.35), 0 0 0 2px " + C.redDeep; border = C.redDeep; kbg = "linear-gradient(180deg, #FF7A8A, " + C.redDeep + ")"; kfg = "#fff"; }
-      return '<div class="opt" data-i="' + i + '" style="background: ' + bg + '; box-shadow: ' + shadow + '; border-color: ' + border + ';"><div class="k" style="background: ' + kbg + '; color: ' + kfg + ';">' + "ABCD"[i] + '</div><div>' + t + '</div></div>';
+      return '<button type="button" class="opt" aria-pressed="' + (i === picked) + '" data-i="' + i + '" style="background: ' + bg + '; box-shadow: ' + shadow + '; border-color: ' + border + ';"><span class="k" style="background: ' + kbg + '; color: ' + kfg + ';">' + "ABCD"[i] + '</span><span>' + t + '</span></button>';
     }).join("");
     var ready = picked >= 0 && !checked;
     check.style.background = ready ? "linear-gradient(180deg, #FF9A4D 0%, " + C.orange + " 55%, " + C.orangeDeep + " 100%)" : "rgba(255,255,255,0.45)";
     check.style.color = ready ? "#fff" : "rgba(20,33,58,0.4)";
     check.style.boxShadow = ready ? "0 10px 26px rgba(255,122,47,0.55), inset 0 -3px 0 rgba(0,0,0,0.15)" : "none";
+    check.disabled = !ready;
     checkWrap.hidden = checked;
     sheet.hidden = !checked;
     if (checked) {
@@ -750,12 +753,12 @@
       sheet.innerHTML = '<div class="glass" style="margin: 0 10px 14px; padding: 14px 16px 16px; border-radius: 26px; background: ' + bg2 + '; display: flex; flex-direction: column; gap: 12px;">' +
         '<div style="display: flex; align-items: center; gap: 10px;"><div style="flex: none;">' + aceOk + '</div><div style="display: flex; flex-direction: column; gap: 4px; flex: 1;"><div class="disp" style="font-size: 24px; font-weight: 800; color: ' + fg + '; line-height: 1;">' + (right ? "Roger that!" : "Negative. Back around.") + '</div><div style="font-size: 14px; font-weight: 700; line-height: 1.35;">An ATC clearance, every time, in any weather. Flight following or a squawk code alone is not a clearance.</div></div></div>' +
         '<div style="padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.75); font-size: 13.5px; font-style: italic; font-weight: 600; line-height: 1.4;">&ldquo;Regardless of weather conditions, an ATC clearance is required prior to operating within Class B airspace.&rdquo; <span style="font-style: normal; color: #5B6B85;">AIM 3-2-3</span></div>' +
-        '<div class="btn" id="again" style="background: ' + btn + '; box-shadow: 0 10px 26px rgba(0,0,0,0.2), inset 0 -3px 0 rgba(0,0,0,0.15);">Try again</div></div>';
-      document.getElementById("again").onclick = function () { picked = -1; checked = false; render(); };
+        '<button type="button" class="btn" id="again" style="background: ' + btn + '; box-shadow: 0 10px 26px rgba(0,0,0,0.2), inset 0 -3px 0 rgba(0,0,0,0.15);">Try again</button></div>';
+      document.getElementById("again").onclick = function () { picked = -1; checked = false; render(); opts.children[0].focus(); };
     }
   }
-  opts.addEventListener("click", function (e) { var el = e.target.closest(".opt"); if (!el || checked) return; picked = +el.getAttribute("data-i"); render(); });
-  check.addEventListener("click", function () { if (picked >= 0 && !checked) { checked = true; render(); } });
+  opts.addEventListener("click", function (e) { var el = e.target.closest(".opt"); if (!el || checked) return; picked = +el.getAttribute("data-i"); render(); opts.children[picked].focus(); });
+  check.addEventListener("click", function () { if (picked >= 0 && !checked) { checked = true; render(); sheet.focus(); } });
   render();
 })();
 </script>
